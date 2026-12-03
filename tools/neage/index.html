@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>飲食店の値上げ率の計算（最低賃金・原価の上昇から）｜無料</title>
 <meta name="description" content="最低賃金の改定や食材の値上がりで減った利益を、何%の値上げで取り戻せるかを店全体の数字で計算します。客数が減る場合・メニューの新しい価格（10円単位）も。入力は外に送信しません。">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZXYC0EFNF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7ZXYC0EFNF',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 <link rel="canonical" href="https://appyi1225-art.github.io/ai-fire-promo/tools/neage/">
 <meta property="og:title" content="飲食店の値上げ率の計算（最低賃金・原価の上昇から）｜無料">
 <meta property="og:description" content="減った利益を何%の値上げで取り戻せるかを、店全体の数字で計算。客数が減る場合・メニューの新しい価格も。">
@@ -25,7 +27,7 @@ label{display:block;font-size:.88rem;color:var(--sub)}input{width:100%;padding:8
 <body>
 <main>
 <h1>飲食店の値上げ率の計算<br><small>最低賃金・食材の値上がりで減った利益を、何%の値上げで取り戻せるか</small></h1>
-<p class="note">入力した数字はこのページの中だけで計算し、どこにも送信しません（保存もしません）。</p>
+<p class="note">入力した数字はこのページの中だけで計算し、どこにも送信しません（保存もしません）。閲覧とリンクのクリックの回数だけを計測しています（<a href="#privacy">詳しく</a>）。</p>
 
 <div class="card"><h2>1. 今の月の数字（円）</h2><div class="grid">
 <div><label>売上</label><input id="sales" type="number" value="1000000"></div>
@@ -56,9 +58,11 @@ label{display:block;font-size:.88rem;color:var(--sub)}input{width:100%;padding:8
 <div class="card note"><b>前提と注意</b>：食材の原価は客数に比例し、人件費・家賃などは客数が減っても変わらない、という単純な前提の概算です。客数がどれだけ減るかは立地・客層・競合で変わります。数字は判断の材料で、価格を決めるのはお店です。値上げのお知らせの表示は、表示のルールに注意してください。</div>
 
 <div class="card"><h2>もっと詳しく</h2>
-<p>計算の考え方は、無料の記事にまとめています：<a href="https://note.com/cool_parrot669/n/n0b6190c170f6">最低賃金が上がったとき、何%値上げすれば利益が戻るか（note）</a></p>
-<p>値上げ率ごとの比較表・メニュー別の新しい価格の一覧をまとめて作れる Excel（有料・自社の商品）：<a href="https://booth.pm/ja/items/9137960">値上げ・利益シミュレーター（BOOTH）</a></p>
+<p>計算の考え方は、無料の記事にまとめています：<a data-ev="tool_click_note" href="https://note.com/cool_parrot669/n/n0b6190c170f6">最低賃金が上がったとき、何%値上げすれば利益が戻るか（note）</a></p>
+<p>値上げ率ごとの比較表・メニュー別の新しい価格の一覧をまとめて作れる Excel（有料・自社の商品）：<a data-ev="tool_click_booth" href="https://booth.pm/ja/items/9137960">値上げ・利益シミュレーター（BOOTH）</a></p>
 <p class="note">運営：AI仕事研究所（AI FIRE）</p></div>
+
+<div class="card note" id="privacy"><b>計測について（プライバシー）</b>：このページは、利用状況を知るために Google アナリティクスを使っています。送るのは、ページの閲覧・計算を使い始めたこと（1回だけ）・記事と商品へのリンクのクリックの<b>回数</b>だけで、<b>入力した売上・原価・人件費などの数字は送りません</b>。Google アナリティクスは Cookie を使い、個人を特定しない形で集計します（広告のための機能は使っていません）。データの扱いは <a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google のポリシー</a>をご覧ください。計測を止めたい場合は、ブラウザの Cookie の設定か <a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Google アナリティクスのオプトアウト アドオン</a>をお使いください。</div>
 </main>
 <script src="calc.js"></script>
 <script>
@@ -70,6 +74,10 @@ $('out').innerHTML=`<h2>結果</h2><p>人件費の増加：<b>${yen(i.laborUp)}<
 <table><tr><th>値上げ率</th><th>値上げ後の利益（客数そのまま）</th><th>今の利益を保てる客数の減少</th></tr>${[3,5,7,10].map(p=>{const r=p/100,m=Neage.maxCustDrop(i,r);const pr=i.sales*(1+r)*(1-b.p)-b.foodNew-b.fixedNew;return`<tr><td>${p}%</td><td>${yen(pr)}</td><td>${m==null?'—':m>=0?'客数が増えないと届かない':(-m*100).toFixed(1)+'%減まで'}</td></tr>`}).join('')}</table>`;
 const r=r1==null?0:Math.max(r1,0),u=n('unit')||10;$('menu').innerHTML=`<p class="note">上の「客数が${n('cust')}%減る場合」の率（${pct(r1)}）で計算</p><table><tr><th>今の価格</th><th>新しい価格</th></tr>${$('prices').value.split(/[,、\s]+/).map(Number).filter(x=>x>0).map(x=>`<tr><td>${yen(x)}</td><td>${yen(Neage.newPrice(x,r,u))}</td></tr>`).join('')}</table>`}
 document.querySelectorAll('input').forEach(e=>e.addEventListener('input',draw));draw();
+/* 計測：回数だけ（入力の値は送らない）。使い始め1回・リンクのクリック */
+const ev=name=>{try{if(typeof gtag==='function')gtag('event',name,{transport_type:'beacon'})}catch(_){}};
+let used=false;document.querySelectorAll('input').forEach(e=>e.addEventListener('input',()=>{if(!used){used=true;ev('tool_use')}}));
+document.querySelectorAll('a[data-ev]').forEach(a=>a.addEventListener('click',()=>ev(a.dataset.ev)));
 </script>
 </body>
 </html>
