@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>飲食店の値上げ率の計算（最低賃金・原価の上昇から）｜無料</title>
+<meta name="description" content="最低賃金の改定や食材の値上がりで減った利益を、何%の値上げで取り戻せるかを店全体の数字で計算します。客数が減る場合・メニューの新しい価格（10円単位）も。入力は外に送信しません。">
+<link rel="canonical" href="https://appyi1225-art.github.io/ai-fire-promo/tools/neage/">
+<meta property="og:title" content="飲食店の値上げ率の計算（最低賃金・原価の上昇から）｜無料">
+<meta property="og:description" content="減った利益を何%の値上げで取り戻せるかを、店全体の数字で計算。客数が減る場合・メニューの新しい価格も。">
+<meta property="og:url" content="https://appyi1225-art.github.io/ai-fire-promo/tools/neage/">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#f7f7f4;--card:#fff;--ink:#1d2433;--sub:#5b6475;--acc:#14213d;--hi:#f5a623;--line:#e3e3dd}
+@media (prefers-color-scheme:dark){:root{--bg:#12161f;--card:#1b2130;--ink:#e8ebf2;--sub:#a3abbd;--acc:#e8ebf2;--line:#2c3446}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}h1{font-size:1.45rem;line-height:1.4;margin:.6em 0}h2{font-size:1.1rem;margin:1.4em 0 .4em;border-left:4px solid var(--hi);padding-left:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:.88rem;color:var(--sub)}input{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:1rem;background:var(--card);color:var(--ink)}
+.big{font-size:1.6rem;font-weight:700;color:var(--hi)}table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}th:first-child,td:first-child{text-align:left}
+.note{font-size:.85rem;color:var(--sub)}a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>飲食店の値上げ率の計算<br><small>最低賃金・食材の値上がりで減った利益を、何%の値上げで取り戻せるか</small></h1>
+<p class="note">入力した数字はこのページの中だけで計算し、どこにも送信しません（保存もしません）。</p>
+
+<div class="card"><h2>1. 今の月の数字（円）</h2><div class="grid">
+<div><label>売上</label><input id="sales" type="number" value="1000000"></div>
+<div><label>食材の原価</label><input id="food" type="number" value="310050"></div>
+<div><label>人件費</label><input id="labor" type="number" value="280000"></div>
+<div><label>家賃</label><input id="rent" type="number" value="120000"></div>
+<div><label>水道光熱費</label><input id="util" type="number" value="60000"></div>
+<div><label>その他の経費</label><input id="other" type="number" value="90000"></div>
+<div><label>うち売上に比例する分（決済手数料など）</label><input id="propCost" type="number" value="30000"></div>
+</div></div>
+
+<div class="card"><h2>2. 上がる費用</h2><div class="grid">
+<div><label>時給の上げ幅（円）</label><input id="wageUp" type="number" value="60"></div>
+<div><label>人数</label><input id="people" type="number" value="5"></div>
+<div><label>1人の月の勤務時間</label><input id="hours" type="number" value="100"></div>
+<div><label>食材の値上がり（%）</label><input id="foodRate" type="number" value="5" step="0.1"></div>
+<div><label>光熱費の値上がり（%）</label><input id="utilRate" type="number" value="3" step="0.1"></div>
+<div><label>値上げで減ると見込む客数（%）</label><input id="cust" type="number" value="3" step="0.5"></div>
+</div></div>
+
+<div class="card" id="out" aria-live="polite"></div>
+
+<div class="card"><h2>3. メニューの新しい価格</h2>
+<div class="grid"><div><label>今の価格（円・カンマ区切りで複数）</label><input id="prices" type="text" value="480, 680, 980, 1280"></div>
+<div><label>切り上げの単位（円）</label><input id="unit" type="number" value="10"></div></div>
+<div id="menu"></div></div>
+
+<div class="card note"><b>前提と注意</b>：食材の原価は客数に比例し、人件費・家賃などは客数が減っても変わらない、という単純な前提の概算です。客数がどれだけ減るかは立地・客層・競合で変わります。数字は判断の材料で、価格を決めるのはお店です。値上げのお知らせの表示は、表示のルールに注意してください。</div>
+
+<div class="card"><h2>もっと詳しく</h2>
+<p>計算の考え方は、無料の記事にまとめています：<a href="https://note.com/cool_parrot669/n/n0b6190c170f6">最低賃金が上がったとき、何%値上げすれば利益が戻るか（note）</a></p>
+<p>値上げ率ごとの比較表・メニュー別の新しい価格の一覧をまとめて作れる Excel（有料・自社の商品）：<a href="https://booth.pm/ja/items/9137960">値上げ・利益シミュレーター（BOOTH）</a></p>
+<p class="note">運営：AI仕事研究所（AI FIRE）</p></div>
+</main>
+<script src="calc.js"></script>
+<script>
+const $=id=>document.getElementById(id), n=id=>Number($(id).value)||0, yen=v=>Math.round(v).toLocaleString('ja-JP')+'円', pct=v=>v==null?'計算できません':(v*100).toFixed(1)+'%';
+function inp(){return{sales:n('sales'),food:n('food'),labor:n('labor'),rent:n('rent'),util:n('util'),other:n('other'),propCost:n('propCost'),laborUp:Neage.laborUp(n('wageUp'),n('people'),n('hours')),foodRate:n('foodRate')/100,utilRate:n('utilRate')/100}}
+function draw(){const i=inp(),b=Neage.base(i),c=-n('cust')/100,r0=Neage.needRate(i,0),r1=Neage.needRate(i,c),nr=Neage.profitNoRaise(i);
+$('out').innerHTML=`<h2>結果</h2><p>人件費の増加：<b>${yen(i.laborUp)}</b>／月</p><p>今の利益：${yen(b.profit0)} → 値上げしない場合：<b>${yen(nr)}</b>（${yen(nr-b.profit0)}）</p>
+<p>利益を元に戻す値上げ率（客数が変わらない場合）</p><p class="big">${pct(r0)}</p><p>客数が${n('cust')}%減る場合：<b>${pct(r1)}</b></p>
+<table><tr><th>値上げ率</th><th>値上げ後の利益（客数そのまま）</th><th>今の利益を保てる客数の減少</th></tr>${[3,5,7,10].map(p=>{const r=p/100,m=Neage.maxCustDrop(i,r);const pr=i.sales*(1+r)*(1-b.p)-b.foodNew-b.fixedNew;return`<tr><td>${p}%</td><td>${yen(pr)}</td><td>${m==null?'—':m>=0?'客数が増えないと届かない':(-m*100).toFixed(1)+'%減まで'}</td></tr>`}).join('')}</table>`;
+const r=r1==null?0:Math.max(r1,0),u=n('unit')||10;$('menu').innerHTML=`<p class="note">上の「客数が${n('cust')}%減る場合」の率（${pct(r1)}）で計算</p><table><tr><th>今の価格</th><th>新しい価格</th></tr>${$('prices').value.split(/[,、\s]+/).map(Number).filter(x=>x>0).map(x=>`<tr><td>${yen(x)}</td><td>${yen(Neage.newPrice(x,r,u))}</td></tr>`).join('')}</table>`}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',draw));draw();
+</script>
+</body>
+</html>
